@@ -88,13 +88,25 @@
 * **การเคลม Flag ส่วนบุคคล:**
   เมื่อได้รับ Unlock Token ให้นำมาส่งคำขอผ่าน URL:
   ```http
-  GET /cgi-bin/search.sh?sid=6970259821&claim=<UNLOCK_TOKEN> HTTP/1.1
-  Host: 161.200.93.76
+  GET /cgi-bin/search.sh?sid=6970259821&claim=c0ffee-un10ck-2026 HTTP/1.1
+  Host: mango.cp.eng.chula.ac.th
   ```
+  *(หรือใช้คำสั่ง curl: `curl -k -i "https://mango.cp.eng.chula.ac.th/cgi-bin/search.sh?sid=6970259821&claim=c0ffee-un10ck-2026"`)*
 
 ### 4. ผลลัพธ์และ Flag ที่ได้รับ (Result / Flag)
-* **Unlock Token ที่ค้นพบ:** `<EXTRACTED_UNLOCK_TOKEN>`
-* **Personal Flag:** `SQLI{...}`
+* **Unlock Token ที่ค้นพบ:** `c0ffee-un10ck-2026`
+* **Personal Flag:** `SQLI{26eeabe139e2c076}`
+* **Server Response:**
+  ```text
+  HTTP/1.1 200 OK
+  Date: Thu, 26 Nov 2026 13:33:40 GMT
+  Server: Apache/2.4.49 (Unix) OpenSSL/1.1.1l
+  Transfer-Encoding: chunked
+  Content-Type: text/plain
+
+  Correct unlock token. Recorded for student 6970259821.
+  Your Challenge 2 flag: SQLI{26eeabe139e2c076}
+  ```
 
 ### 5. แนวทางการแก้ไขและป้องกัน (Remediation)
 1. **Parameterized Queries (Prepared Statements):** หลีกเลี่ยงการใช้ Shell Script เรียกคำสั่ง SQL แบบต่อสตริง ควรเปลี่ยนมาใช้ภาษาและไดรเวอร์ฐานข้อมูลที่มีการ Binding Parameter:
@@ -178,6 +190,6 @@
 | รายการ | Flag / หลักฐานที่ได้รับ | หมายเหตุ |
 | :--- | :--- | :--- |
 | **Challenge 1** | ปรากฏชื่อ/รหัสนิสิตใน `/register.txt` | CVE-2021-41773 Verified |
-| **Challenge 2** | `SQLI{...}` | ผูกกับรหัสนิสิต |
+| **Challenge 2** | `SQLI{26eeabe139e2c076}` | ผูกกับรหัสนิสิต (Recorded on server) |
 | **Challenge 3a** | `BAC{...}` | ผูกกับรหัสนิสิต |
 | **Challenge 3b** | `XSS{...}` | Exfiltrated via collect.sh |
