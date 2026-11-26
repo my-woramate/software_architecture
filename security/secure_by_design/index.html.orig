@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Web Server</title>
+</head>
+<body>
+    <h1>Activity 7: Simple Web Server</h1>
+    <p>Welcome! The server is running.</p>
+</body>
+</html>

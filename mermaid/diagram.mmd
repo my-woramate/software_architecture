@@ -1,0 +1,20 @@
+C4Container
+    title Containers: CU Food Delivery
+    Person(customer, "Customer", "Orders food")
+    System_Boundary(fd, "CU Food Delivery") {
+        Container(app, "Mobile App", "Flutter", "Browse and order")
+        Container(gateway, "API Gateway", "Kong / NGINX", "Routes API requests")
+        Container(order_service, "Order Service", "Node.js / Go", "Handles food orders and payments")
+        Container(delivery_service, "Delivery Service", "Node.js / Go", "Assigns riders and tracks delivery")
+        ContainerDb(order_db, "Order DB", "PostgreSQL", "Stores order information")
+        ContainerQueue(broker, "Message Broker", "RabbitMQ", "Order events queue")
+    }
+    System_Ext(payment_gw, "Payment Gateway", "Processes external payments")
+
+    Rel(customer, app, "Uses", "HTTPS")
+    Rel(app, gateway, "Makes API calls to", "JSON/HTTPS")
+    Rel(gateway, order_service, "Forwards requests to", "REST/HTTP")
+    Rel(order_service, order_db, "Reads from and writes to", "SQL/TCP")
+    Rel(order_service, payment_gw, "Processes payments via", "JSON/HTTPS")
+    Rel(order_service, broker, "Publishes order events to", "AMQP")
+    Rel(broker, delivery_service, "Delivers order events to", "AMQP")

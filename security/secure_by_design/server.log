@@ -1,0 +1,5 @@
+[2026-11-02 02:26:43] Client 127.0.0.1:36024 - "GET /index.html HTTP/1.1" - Status 200
+[2026-11-02 02:26:43] Client 127.0.0.1:36028 - "GET /../../../../dev/random HTTP/1.1" - Status 403
+[2026-11-02 02:26:43] Client 127.0.0.1:36034 - "GET /nonexistent.html HTTP/1.1" - Status 404
+[2026-11-02 02:56:02] Client 127.0.0.1:44406 - "PUT /index.html HTTP/1.1" - Status 200
+[2026-11-02 02:56:02] Client 127.0.0.1:44414 - "GET /index.html HTTP/1.1" - Status 200
